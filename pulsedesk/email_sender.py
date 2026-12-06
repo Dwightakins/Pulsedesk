@@ -177,7 +177,7 @@ class DigestEmailBuilder:
 class DigestSender:
     def __init__(self):
         self.config = EmailConfig()
-        self.subscribers_file = os.path.join(os.path.dirname(__file__), 'subscribers.json')
+        self.subscribers_file = os.getenv('PULSEDESK_SUBSCRIBERS_FILE', 'subscribers.json')
     
     def _load_subscribers(self) -> list:
         """Load subscribers from env variable or JSON file"""
@@ -240,8 +240,8 @@ class DigestSender:
 # STANDALONE TEST
 # ============================================
 if __name__ == "__main__":
-    from scrapers import ArticleAggregator
-    from summarizer import ArticleSummarizer
+    from pulsedesk.scrapers import ArticleAggregator
+    from pulsedesk.summarizer import ArticleSummarizer
     
     print("Running full PulseDesk pipeline...\n")
     

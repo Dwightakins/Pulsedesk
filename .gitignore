@@ -6,3 +6,7 @@ sent_history.json
 subscribers.json
 .venv/
 venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

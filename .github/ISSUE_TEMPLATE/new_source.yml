@@ -1,0 +1,34 @@
+name: Request a news source
+description: Suggest a news site PulseDesk should read
+labels: ["new source", "good first issue"]
+body:
+  - type: input
+    id: url
+    attributes:
+      label: Site URL
+      description: The page that lists the latest stories (for example a category page)
+      placeholder: https://example.ng/business/
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Tech
+        - Business
+        - Finance
+        - Entertainment
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why this source?
+      description: What does it cover that current sources miss?
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd like to add this source myself in a pull request
