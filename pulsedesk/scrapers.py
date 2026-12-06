@@ -1,4 +1,5 @@
 import json
+import os
 from pathlib import Path
 import requests
 from bs4 import BeautifulSoup
@@ -27,76 +28,37 @@ class Article:
         if self.scraped_at is None:
             self.scraped_at = datetime.now()
 
+REQUIRED_SOURCE_KEYS = ('url', 'category', 'selectors')
+REQUIRED_SELECTOR_KEYS = ('article', 'title')
+
+
+def load_sources(path) -> Dict:
+    """Load and check the news sources from a JSON file"""
+    with open(path, encoding='utf-8') as f:
+        sources = json.load(f)
+    if not isinstance(sources, dict) or not sources:
+        raise ValueError(f"{path}: expected a non-empty JSON object of sources")
+    for key, cfg in sources.items():
+        missing = [k for k in REQUIRED_SOURCE_KEYS if k not in cfg]
+        missing += [f"selectors.{k}" for k in REQUIRED_SELECTOR_KEYS if k not in cfg.get('selectors', {})]
+        if missing:
+            raise ValueError(f"{path}: source '{key}' is missing {', '.join(missing)}")
+        if not str(cfg['url']).startswith(('http://', 'https://')):
+            raise ValueError(f"{path}: source '{key}' url must start with http:// or https://")
+    return sources
+
+
 class ScraperConfig:
     TIMEOUT = 20
     RETRIES = 3
     RETRY_DELAY = 2
     USER_AGENT = 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
     
-    SOURCES = {
-        # ── Tech (3) ──────────────────────────────────
-        'techcabal': {
-            'url': 'https://techcabal.com',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="card"], div[class*="story"]', 'title': 'h1, h2, h3'},
-            'category': 'Tech'
-        },
-        'techpoint': {
-            'url': 'https://techpoint.africa',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="card"], div[class*="story"]', 'title': 'h1, h2, h3'},
-            'category': 'Tech'
-        },
-        'technext': {
-            'url': 'https://technext24.com',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="card"], div[class*="item"]', 'title': 'h1, h2, h3, h4'},
-            'category': 'Tech'
-        },
-        
-        # ── Business (3) ─────────────────────────────
-        'businessday': {
-            'url': 'https://businessday.ng',
-            'selectors': {'article': 'article, div[class*="post"]', 'title': 'h2, h3'},
-            'category': 'Business'
-        },
-        'guardian': {
-            'url': 'https://guardian.ng/category/business-services/business/',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="entry"], div[class*="item"]', 'title': 'h2, h3, h4'},
-            'category': 'Business'
-        },
-        'punch': {
-            'url': 'https://punchng.com/topics/business/',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="entry"]', 'title': 'h2, h3'},
-            'category': 'Business'
-        },
-        
-        # ── Finance (3) ──────────────────────────────
-        'nairametrics': {
-            'url': 'https://nairametrics.com',
-            'selectors': {'article': 'article', 'title': 'h2, h3'},
-            'category': 'Finance'
-        },
-        'thecable_business': {
-            'url': 'https://www.thecable.ng/business/',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="card"], div[class*="item"]', 'title': 'h2, h3, h4'},
-            'category': 'Finance'
-        },
-        'premiumtimes_business': {
-            'url': 'https://www.premiumtimesng.com/business',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="item"], div[class*="entry"]', 'title': 'h2, h3, h4'},
-            'category': 'Finance'
-        },
-        
-        # ── Entertainment (2) ────────────────────────
-        'bellanaija': {
-            'url': 'https://www.bellanaija.com',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="entry"], div[class*="item"], div[class*="card"]', 'title': 'h2, h3, h4'},
-            'category': 'Entertainment'
-        },
-        'pulse': {
-            'url': 'https://www.pulse.ng/entertainment',
-            'selectors': {'article': 'article, div[class*="post"], div[class*="card"], div[class*="item"], div[class*="story"]', 'title': 'h2, h3, h4'},
-            'category': 'Entertainment'
-        },
-    }
+    SOURCES_FILE = Path(__file__).parent / 'sources.json'
+
+    def __init__(self, sources_path: Optional[str] = None):
+        path = sources_path or os.getenv('PULSEDESK_SOURCES') or self.SOURCES_FILE
+        self.SOURCES = load_sources(path)
 
 
 class BaseScraper:
@@ -205,13 +167,13 @@ class BaseScraper:
 
 
 class ArticleAggregator:
-    def __init__(self):
-        self.config = ScraperConfig()
+    def __init__(self, sources_path: Optional[str] = None):
+        self.config = ScraperConfig(sources_path)
         self.scrapers = {
             key: BaseScraper(key, config)
             for key, config in self.config.SOURCES.items()
         }
-        self.history_file = Path(__file__).parent / 'sent_history.json'
+        self.history_file = Path(os.getenv('PULSEDESK_HISTORY', 'sent_history.json'))
     
     def _load_history(self) -> set:
         """Load previously sent article URLs"""

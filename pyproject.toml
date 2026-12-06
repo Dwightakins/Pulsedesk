@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pulsedesk"
+version = "1.1.0"
+description = "AI news agent that scrapes Nigerian news, summarizes it and emails a twice-daily digest."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Dwight Akinyanju" }]
+keywords = ["ai", "news", "newsletter", "scraping", "automation", "nigeria"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Communications :: Email",
+]
+dependencies = [
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "python-dotenv>=1.0",
+    "schedule>=1.2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+pulsedesk = "pulsedesk.cli:main"
+
+[project.urls]
+Homepage = "https://dwightakins.github.io/Pulsedesk/"
+Source = "https://github.com/Dwightakins/Pulsedesk"
+Issues = "https://github.com/Dwightakins/Pulsedesk/issues"
+
+[tool.setuptools]
+packages = ["pulsedesk"]
+
+[tool.setuptools.package-data]
+pulsedesk = ["sources.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

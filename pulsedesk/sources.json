@@ -1,0 +1,90 @@
+{
+  "techcabal": {
+    "url": "https://techcabal.com",
+    "category": "Tech",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"card\"], div[class*=\"story\"]",
+      "title": "h1, h2, h3"
+    }
+  },
+  "techpoint": {
+    "url": "https://techpoint.africa",
+    "category": "Tech",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"card\"], div[class*=\"story\"]",
+      "title": "h1, h2, h3"
+    }
+  },
+  "technext": {
+    "url": "https://technext24.com",
+    "category": "Tech",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"card\"], div[class*=\"item\"]",
+      "title": "h1, h2, h3, h4"
+    }
+  },
+  "businessday": {
+    "url": "https://businessday.ng",
+    "category": "Business",
+    "selectors": {
+      "article": "article, div[class*=\"post\"]",
+      "title": "h2, h3"
+    }
+  },
+  "guardian": {
+    "url": "https://guardian.ng/category/business-services/business/",
+    "category": "Business",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"entry\"], div[class*=\"item\"]",
+      "title": "h2, h3, h4"
+    }
+  },
+  "punch": {
+    "url": "https://punchng.com/topics/business/",
+    "category": "Business",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"entry\"]",
+      "title": "h2, h3"
+    }
+  },
+  "nairametrics": {
+    "url": "https://nairametrics.com",
+    "category": "Finance",
+    "selectors": {
+      "article": "article",
+      "title": "h2, h3"
+    }
+  },
+  "thecable_business": {
+    "url": "https://www.thecable.ng/business/",
+    "category": "Finance",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"card\"], div[class*=\"item\"]",
+      "title": "h2, h3, h4"
+    }
+  },
+  "premiumtimes_business": {
+    "url": "https://www.premiumtimesng.com/business",
+    "category": "Finance",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"item\"], div[class*=\"entry\"]",
+      "title": "h2, h3, h4"
+    }
+  },
+  "bellanaija": {
+    "url": "https://www.bellanaija.com",
+    "category": "Entertainment",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"entry\"], div[class*=\"item\"], div[class*=\"card\"]",
+      "title": "h2, h3, h4"
+    }
+  },
+  "pulse": {
+    "url": "https://www.pulse.ng/entertainment",
+    "category": "Entertainment",
+    "selectors": {
+      "article": "article, div[class*=\"post\"], div[class*=\"card\"], div[class*=\"item\"], div[class*=\"story\"]",
+      "title": "h2, h3, h4"
+    }
+  }
+}

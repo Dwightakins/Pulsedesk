@@ -179,7 +179,7 @@ Return ONLY the JSON array. No markdown, no explanation, no code blocks."""
 
 
 if __name__ == "__main__":
-    from scrapers import ArticleAggregator
+    from pulsedesk.scrapers import ArticleAggregator
     
     print("Starting PulseDesk summarizer...")
     
